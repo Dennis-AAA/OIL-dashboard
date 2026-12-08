@@ -1,17 +1,18 @@
 {
   "source": "databento",
-  "asof": "2026-12-07",
-  "trade_date": "2026-12-04",
-  "F": 83.15,
-  "ref_vol": 38.12,
-  "rr_25d": 1.4,
+  "asof": "2026-12-08",
+  "trade_date": "2026-12-07",
+  "F": 81.59,
+  "ref_vol": 39.51,
+  "rr_25d": 0.34,
   "call_wall": 85.0,
   "put_wall": 80.0,
   "expiry": "LOF7",
-  "dte": 12.0,
+  "dte": 9.0,
   "n_rows": 328,
   "oi_matched": 292,
   "blockers": [
+    "prior-day futures settlement not in pulled window; underlying_change null",
     "range (session high-low) not sourced; null"
   ],
   "databento_cost_usd": {
