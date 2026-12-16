@@ -239,9 +239,9 @@
   <div class="wrap">
     <header>
       <div class="brand">
-        <div class="eyebrow">WTI · OVX · QuikStrike · USO</div>
+        <div class="eyebrow">WTI · OVX · USO→CL 映射（免费）</div>
         <h1>原油指标看板</h1>
-        <p class="lede">近三年 WTI、OVX、已实现波动、QuikStrike CL 结构，以及 USO 股权期权原油代理（非 CME CL）</p>
+        <p class="lede">近三年 WTI、OVX、已实现波动；期权结构来自 Yahoo USO 期权按 F_CL/F_USO 映射到 CL 点位（免费源，与 pro 统一；非 CME LO 挂牌期货期权）</p>
       </div>
       <div class="asof-block">
         <div class="refresh-row">
@@ -287,7 +287,7 @@
     </div>
     <section class="panel"><div id="mainChart" class="chart"></div></section>
 
-    <h2 class="section-title">期权快照（需重新抓取 QuikStrike） <span id="qsSectionMeta">LOV6 · 不随刷新按钮更新</span></h2>
+    <h2 class="section-title">期权快照（USO→CL 映射 · 免费源） <span id="qsSectionMeta">USO→CL · 由 refresh_main_free 更新</span></h2>
     <section class="qs-grid" id="qs"></section>
 
     <div class="split">
@@ -295,7 +295,7 @@
       <section class="panel"><div id="gexChart" class="chart mini"></div></section>
     </div>
 
-    <h2 class="section-title">USO 股权期权（原油代理，非 CME CL） <span id="usoSectionMeta">Alpha Vantage HISTORICAL_OPTIONS · 不随刷新按钮更新</span></h2>
+    <h2 class="section-title">USO 股权期权（原生行权价面板 · 与上方同一 Yahoo 免费链） <span id="usoSectionMeta">Yahoo v7 免费期权链 · 随 refresh_main_free 更新</span></h2>
     <section class="qs-grid" id="uso"></section>
     <div class="split" id="charts-uso">
       <section class="panel"><div id="uso-smile" class="chart mini"></div></section>
@@ -307,8 +307,8 @@
       已实现波动：<code>100 × √(252 × mean(r², n))</code>，<code>r = ln(P<sub>t</sub>/P<sub>t-1</sub>)</code>。
       IV−RV20 = OVX − RV20。OVX 分位为近 252 个有效收盘的百分位。
       「刷新数据」在浏览器内重拉 WTI/OVX；直连被 CORS 拦截时走 <code>r.jina.ai</code> 代理。
-      QuikStrike 快照是 CME CL / LO 结构，仅嵌入已知数字，不随按钮更新。
-      USO 是上市股权 ETF 期权原油代理（Alpha Vantage <code>HISTORICAL_OPTIONS</code>），<strong>不是</strong> CME CL 期货期权；工作日 Actions 用仓库密钥 <code>ALPHAVANTAGE_API_KEY</code> 更新。
+      主看板期权快照改为 Yahoo USO 期权→CL 点位映射（scale=F_CL/F_USO，Black-76，首个 DTE&gt;5 到期），与 <code>/pro/</code> 免费源口径统一；<strong>不是</strong> CME LO 期货期权挂牌链。
+      下方 USO 面板使用同一 Yahoo 免费链的原生 USO 行权价（ATM IV / 25Δ RR / 墙）；不再依赖 Alpha Vantage。价格：Yahoo <code>CL=F</code>；波动率指数：Cboe OVX（Yahoo <code>^OVX</code> 兜底）。
       代理记分卡基于公开数据，非第三方专有模型复刻。公允值 / 目标价 / 玩家 / 叙事为占位，不做假数。
       多资产「方向偏好 × 波动率偏好」为公开价格 + 波动率指数代理（VIX / GVZ / ETF ATM IV）；无 25Δ RR 时降级为价格结构，不是专有期权模型复刻。
       数据仅供研究参考，不构成投资建议。
@@ -332,7 +332,7 @@
     const qs = Object.assign({}, qsRaw, qsMeta, snap);
     qs.chain = qsRaw.chain || [];
     qs.settle_date = qs.settle_date || qs.trade_date || "";
-    qs.root = qs.root || qsMeta.expiry || qs.expiry || "LOV6";
+    qs.root = qs.root || qsMeta.expiry || qs.expiry || "USO→CL";
     qs.extract_date = qs.extract_date || qs.asof_page || qsMeta.asof || "";
     const uso = DATA.uso_options || (DATA.latest_snapshot && DATA.latest_snapshot.uso_options) || {};
     const scorecard = DATA.wti_scorecard || {};
@@ -473,15 +473,15 @@
     const qsMetaEl = document.getElementById("qsSectionMeta");
     if (qsMetaEl) {
       qsMetaEl.textContent = [
-        qs.root || "LOV6",
+        qs.root || "USO→CL",
         qs.extract_date ? ("asof " + qs.extract_date) : "",
         qs.settle_date ? ("交易日 " + qs.settle_date) : "",
-        "不随刷新按钮更新",
+        "免费源 · refresh_main_free",
       ].filter(Boolean).join(" · ");
     }
     const qsCards = [
-      ["远期 F", fmt(qs.F, 2), "结算 " + qs.settle_date],
-      ["参考波动", fmt(qs.ref_vol, 2), qs.root + " ATM"],
+      ["远期 F", fmt(qs.F, 2), "交易日 " + (qs.settle_date || qs.trade_date || "")],
+      ["参考波动", fmt(qs.ref_vol, 2), (qs.root || "USO→CL") + " ATM"],
       ["看涨墙", String(qs.call_wall), "Call wall"],
       ["看跌墙", String(qs.put_wall), "Put wall"],
       ["25Δ 风险逆转", (qs.rr_25d > 0 ? "+" : "") + fmt(qs.rr_25d, 2), qs.rr_note === "call-rich" ? "偏看涨波动" : (qs.rr_note || "")],
@@ -496,7 +496,7 @@
     const usoMeta = document.getElementById("usoSectionMeta");
     if (usoMeta) {
       usoMeta.textContent =
-        `USO · asof ${uso.asof || "—"} · 到期 ${uso.expiry || "—"} · DTE ${uso.dte ?? "—"} · Alpha Vantage · 非 CME CL`;
+        `USO · asof ${uso.asof || "—"} · 到期 ${uso.expiry || "—"} · DTE ${uso.dte ?? "—"} · Yahoo 免费 · 非 CME LO`;
     }
     const rrTxt = uso.rr25 == null ? "—" : ((uso.rr25 > 0 ? "+" : "") + fmt(uso.rr25, 2));
     const usoCards = [
@@ -614,7 +614,7 @@
       const xmax = xs.length ? Math.ceil(Math.max(...xs) + 1) : 115;
       smileChart.setOption({
         backgroundColor: "transparent",
-        title: { text: "波动率微笑", left: 12, top: 8, textStyle: { color: "#e8edf7", fontSize: 14, fontWeight: 600 } },
+        title: { text: "USO→CL 映射波动率微笑", left: 12, top: 8, textStyle: { color: "#e8edf7", fontSize: 14, fontWeight: 600 } },
         tooltip: { trigger: "axis", backgroundColor: "#10182b", borderColor: "#24304d", textStyle: { color: "#e8edf7" } },
         grid: { left: 48, right: 18, top: 48, bottom: 36 },
         xAxis: { type: "value", name: "行权价", min: xmin, max: xmax, ...axisStyle, nameTextStyle: { color: "#8b97b3" } },
@@ -648,7 +648,7 @@
       gexChart.setOption({
         backgroundColor: "transparent",
         title: {
-          text: "伽马密度",
+          text: "USO→CL 映射伽马密度",
           left: 12, top: 8,
           textStyle: { color: "#e8edf7", fontSize: 14, fontWeight: 600 },
         },
