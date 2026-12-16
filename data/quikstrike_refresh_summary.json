@@ -1,21 +1,25 @@
 {
-  "source": "databento",
+  "source": "yahoo_uso_mapped",
   "asof": "2026-12-16",
   "trade_date": "2026-12-15",
   "F": 76.08,
-  "ref_vol": 42.02,
-  "rr_25d": -5.53,
-  "call_wall": 75.0,
-  "put_wall": 75.0,
-  "expiry": "LOF7",
-  "dte": 1.0,
-  "n_rows": 328,
-  "oi_matched": 292,
+  "ref_vol": 35.12,
+  "rr_25d": -0.02,
+  "call_wall": 83.61,
+  "put_wall": 69.2,
+  "expiry": "USO→CL",
+  "expiry_date": "2027-01-15",
+  "dte": 31.0,
+  "n_rows": 92,
+  "oi_matched": 92,
+  "scale": 0.57665,
+  "S_uso": 131.84,
+  "F_uso": 131.934429,
+  "tot_oi": 277222,
+  "quality": "ok",
   "blockers": [
+    "Not CME LO listings; USO equity option mids mapped by F_CL/F_USO",
     "range (session high-low) not sourced; null"
   ],
-  "databento_cost_usd": {
-    "definition": 0.0,
-    "statistics": 0.0
-  }
+  "session_cutoff": "2026-12-15"
 }

@@ -2,23 +2,23 @@
   "as_of": "2026-12-15",
   "wti_last": 76.08,
   "ovx_last": 40.45,
-  "rv10": 34.8149,
-  "rv20": 39.6411,
-  "iv_rv20": 0.8089,
-  "sma50": 89.812,
-  "sma200": 89.6282,
+  "rv10": 33.027,
+  "rv20": 38.9097,
+  "iv_rv20": 1.5403,
+  "sma50": 89.8224,
+  "sma200": 89.6308,
   "ovx_pctile": 61.0294,
   "n_points": 816,
   "sources": {
-    "wti": "CME/Databento GLBX.MDP3 CLF7 settlement 76.08 for 2026-12-15 (Yahoo Finance chart API CL=F daily close for 2026-12-15 was null; latest quote 75.90 is not settlement); history through 2026-12-07 unchanged from prior public series",
-    "ovx": "Cboe OVX_History.csv (primary) through 2026-12-15 (40.45); Yahoo ^OVX agreed at 40.45",
-    "fred_ovxcls": "not used (optional)",
-    "computed": "RV10/RV20 = sample stdev(log returns, n)*sqrt(252)*100; iv_rv20=ovx-rv20; SMA expanding then rolling; ovx_pctile expanding <= rank; wti_vs_sma50=wti-sma50"
+    "wti": "Yahoo Finance CL=F settled daily close through 2026-12-15 (cutoff 2026-12-15; incomplete Globex bar dropped)",
+    "ovx": "Cboe OVX_History.csv primary (816 rows) + Yahoo ^OVX fallback (0 rows)",
+    "options": "Free Yahoo Finance USO equity options (v7) mapped to CL points by scale=F_CL/F_USO; not CME LO futures options. Prices: Yahoo CL=F settled bars; OVX: Cboe OVX_History.csv (+ Yahoo ^OVX fallback). Black-76 r=0.04; first active USO expiry with DTE>5 from completed US session 16:00 America/New_York.",
+    "computed": "RV10/RV20=sample stdev(log returns,n)*sqrt(252)*100; iv_rv20=ovx-rv20; SMA rolling; ovx_pctile expanding rank"
   },
-  "uso_atm_iv_rows_preserved": 60,
   "start": "2023-09-15",
   "end": "2026-12-15",
-  "wti_vs_sma50": -13.732,
-  "ovx_primary_rows_used": 815,
-  "ovx_yahoo_gap_rows_used": 0
+  "wti_vs_sma50": -13.7424,
+  "ovx_primary_rows_used": 816,
+  "ovx_yahoo_gap_rows_used": 0,
+  "session_cutoff": "2026-12-15"
 }
