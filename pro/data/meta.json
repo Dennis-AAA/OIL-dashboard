@@ -1,22 +1,12 @@
 {
- "generatedAt": "2026-12-16T02:05:43+00:00",
- "asOf": "2026-12-15",
- "databento_cost_usd": {
-  "ohlcv-1d futures .v.0 2016\u2192": 0.0,
-  "definition ES.OPT 2026-12-15": 0.0,
-  "statistics ES.OPT 2026-12-15": 0.0,
-  "definition OZN.OPT 2026-12-15": 0.0,
-  "statistics OZN.OPT 2026-12-15": 0.0,
-  "definition EUU.OPT 2026-12-15": 0.0,
-  "statistics EUU.OPT 2026-12-15": 0.0,
-  "definition JPU.OPT 2026-12-15": 0.0,
-  "statistics JPU.OPT 2026-12-15": 0.0,
-  "definition OG.OPT 2026-12-15": 0.0,
-  "statistics OG.OPT 2026-12-15": 0.0,
-  "definition HXE.OPT 2026-12-15": 0.0,
-  "statistics HXE.OPT 2026-12-15": 0.0,
-  "definition LO.OPT 2026-12-15": 0.0,
-  "statistics LO.OPT 2026-12-15": 0.0
- },
- "total_cost": 0.0
+  "version": "2.0-upgraded",
+  "generatedAt": "2026-12-16T16:42:17+00:00",
+  "asOf": "2026-12-15",
+  "sessionCutoffMode": "settled_only",
+  "mode": "100%_free_keyless_cftc_opt_calibrated",
+  "databento_cost_usd": {
+    "free_public_sources_total": 0.0
+  },
+  "total_cost": 0.0,
+  "elapsed_sec": 15.37
 }
