@@ -1,25 +1,25 @@
 {
   "source": "yahoo_uso_mapped",
   "asof": "2026-12-16",
-  "trade_date": "2026-12-15",
-  "F": 76.08,
-  "ref_vol": 35.12,
-  "rr_25d": -0.02,
-  "call_wall": 83.61,
-  "put_wall": 69.2,
+  "trade_date": "2026-12-16",
+  "F": 78.82,
+  "ref_vol": 35.44,
+  "rr_25d": -0.16,
+  "call_wall": 86.16,
+  "put_wall": 71.31,
   "expiry": "USO→CL",
   "expiry_date": "2027-01-15",
-  "dte": 31.0,
+  "dte": 30.0,
   "n_rows": 92,
   "oi_matched": 92,
-  "scale": 0.57665,
-  "S_uso": 131.84,
-  "F_uso": 131.934429,
+  "scale": 0.594237,
+  "S_uso": 132.34,
+  "F_uso": 132.640615,
   "tot_oi": 277222,
   "quality": "ok",
   "blockers": [
     "Not CME LO listings; USO equity option mids mapped by F_CL/F_USO",
     "range (session high-low) not sourced; null"
   ],
-  "session_cutoff": "2026-12-15"
+  "session_cutoff": "2026-12-16"
 }
