@@ -1,12 +1,12 @@
 {
   "version": "2.0-upgraded",
-  "generatedAt": "2026-12-17T00:07:29+00:00",
-  "asOf": "2026-12-16",
+  "generatedAt": "2026-12-18T00:04:58+00:00",
+  "asOf": "2026-12-17",
   "sessionCutoffMode": "settled_only",
   "mode": "100%_free_keyless_cftc_opt_calibrated",
   "databento_cost_usd": {
     "free_public_sources_total": 0.0
   },
   "total_cost": 0.0,
-  "elapsed_sec": 13.57
+  "elapsed_sec": 15.05
 }
